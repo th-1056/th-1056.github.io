@@ -1,0 +1,390 @@
+<!doctype html>
+<!-- 这个文件由 build.mjs 生成：改站点清单请改 sites.json，改样式请改 src/index.template.html，然后运行 node build.mjs -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tony Huang · th1056.me</title>
+<meta name="description" content="Tony Huang 的个人站点索引：博客、代码仓库和自己做的小工具。">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FAF9F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1B19" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://th1056.me/">
+<meta property="og:title" content="Tony Huang · th1056.me">
+<meta property="og:description" content="个人站点索引：博客、代码仓库和自己做的小工具。">
+<link rel="canonical" href="https://th1056.me/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/serif-sub.woff2?v=9c9dd7ac5f" as="font" type="font/woff2" crossorigin>
+<script>
+  // 首次绘制前先套用访客上次的选择，避免先闪一下默认配色。
+  // th-theme：system（跟随系统，默认）/ light / dark；th-fx：on（默认）/ off
+  (function () {
+    var r = document.documentElement, t = 'system', f = 'on';
+    try { t = localStorage.getItem('th-theme') || t; f = localStorage.getItem('th-fx') || f; } catch (e) {}
+    if (t === 'light' || t === 'dark') r.dataset.theme = t;
+    r.dataset.bg = f === 'off' ? 'off' : 'on';
+  })();
+</script>
+<style>
+  /* 宋体：Noto Serif SC（SIL OFL 1.1）按本页用字裁剪的子集，字重 400–600 */
+  @font-face {
+    font-family: "TH Serif";
+    src: url("fonts/serif-sub.woff2?v=9c9dd7ac5f") format("woff2");
+    font-weight: 400 600;
+    font-display: swap;
+  }
+  /* 配色沿用博客 Blocksy 主题的暖米色。深色有三处来源：系统深色且没选浅色、手动选了深色 */
+  :root {
+    color-scheme: light;
+    --bg: #FAF9F5;
+    --panel: rgba(250, 249, 245, .82);
+    --ink: #141413;
+    --text: #3D3D3A;
+    --muted: #6B6A64;
+    --line: #CCC6B7;
+    --link: #A9532F;
+    --brand: #D97757;
+    --wave: rgba(217, 119, 87, .26);
+    --serif: "TH Serif", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
+    --sans: "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #1C1B19; --panel: rgba(36, 35, 32, .82); --ink: #F0EEE6; --text: #D6D2C6; --muted: #A09C90;
+      --line: #4A4740; --link: #E39A7C; --brand: #EE8E66; --wave: rgba(238, 142, 102, .26);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #1C1B19; --panel: rgba(36, 35, 32, .82); --ink: #F0EEE6; --text: #D6D2C6; --muted: #A09C90;
+    --line: #4A4740; --link: #E39A7C; --brand: #EE8E66; --wave: rgba(238, 142, 102, .26);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.6; transition: background-color .3s, color .3s; }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: #EBCFC3; color: #141413; }
+
+  /* 动态背景：算法与 SnowLuma WebUI 登录页相同（SVG 竖线，1px，主题色 26%），线距放宽到 14px；
+     外加页面顶部一层主题色 20% 的径向光晕。光晕是静态装饰，关掉动效时保留。
+     正文一栏（约 720px 宽）用横向遮罩把线压到 --calm 的浓度，往两侧 200px 内渐变回满浓度，
+     这样两边照常有波浪，文字底下基本干净 */
+  body { position: relative; min-height: 100vh; min-height: 100dvh; }
+  .glow { position: absolute; inset: 0; z-index: 0; pointer-events: none;
+          background: radial-gradient(75% 55% at 50% 0%, rgba(217, 119, 87, .20) 0%, transparent 68%);
+          background: radial-gradient(75% 55% at 50% 0%, color-mix(in oklab, var(--brand) 20%, transparent) 0%, transparent 68%); }
+  #waves { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+           color: var(--wave); color: color-mix(in oklab, var(--brand) 26%, transparent); transition: opacity .6s ease;
+           --calm: rgba(0, 0, 0, .1);
+           -webkit-mask-image: linear-gradient(to right, #000 calc(50% - 560px), var(--calm) calc(50% - 360px), var(--calm) calc(50% + 360px), #000 calc(50% + 560px));
+                   mask-image: linear-gradient(to right, #000 calc(50% - 560px), var(--calm) calc(50% - 360px), var(--calm) calc(50% + 360px), #000 calc(50% + 560px)); }
+  @media (max-width: 760px) { #waves { --calm: rgba(0, 0, 0, .2); } }   /* 手机上正文占满整屏，留两成浓度，不然几乎看不见 */
+  #waves svg { display: block; width: 100%; height: 100%; }
+  #waves path { fill: none; stroke: currentColor; stroke-width: 1px; }
+  :root[data-bg="off"] #waves { opacity: 0; }
+
+  /* 右上角：配色三段切换 + 背景动效开关 */
+  .controls { position: fixed; top: 16px; right: 16px; z-index: 2; display: flex; gap: 8px; }
+  .seg, .fx { background: var(--panel); border: 1px solid var(--line); border-radius: 999px; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .seg { position: relative; display: flex; padding: 3px; }
+  .knob { position: absolute; top: 3px; left: 3px; width: 40px; height: 40px; border-radius: 50%; background: var(--brand); transition: transform .35s cubic-bezier(.3, .7, .2, 1.15); }
+  .seg[data-mode="light"] .knob { transform: translateX(40px); }
+  .seg[data-mode="dark"] .knob { transform: translateX(80px); }
+  .seg button, .fx { position: relative; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; transition: color .25s, transform .15s; }
+  .seg button[aria-checked="true"] { color: #FFFDF8; }
+  .seg button:not([aria-checked="true"]):hover, .fx:hover { color: var(--ink); }
+  .seg button:active, .fx:active { transform: scale(.92); }
+  .fx { width: 48px; height: 48px; border: 1px solid var(--line); background: var(--panel); }
+  .fx .slash { opacity: 0; transition: opacity .2s; }
+  .fx[aria-pressed="false"] { color: var(--muted); }
+  .fx[aria-pressed="false"] .slash { opacity: 1; }
+  .fx[aria-pressed="true"] { color: var(--link); }
+  .controls svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .controls button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+  main { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding: clamp(84px, 14vh, 140px) 24px clamp(48px, 9vh, 96px); }
+  header { text-align: center; animation: rise .7s cubic-bezier(.2, .7, .2, 1) both; }
+  .eyebrow { margin: 0; font-family: var(--serif); font-size: 15px; letter-spacing: .5em; padding-left: .5em; color: var(--muted); }
+  h1 { margin: 12px 0 16px; font-family: var(--serif); font-weight: 600; font-size: clamp(40px, 7vw, 64px); line-height: 1.15; letter-spacing: .01em; color: var(--ink); }
+  .sub { margin: 0; font-family: var(--serif); color: var(--muted); letter-spacing: .2em; padding-left: .2em; }
+
+  h2 { margin: clamp(56px, 9vh, 96px) 0 32px; text-align: center; font-family: var(--serif); font-weight: 600; font-size: 22px; letter-spacing: 1em; padding-left: 1em; color: var(--ink); animation: rise .7s .1s cubic-bezier(.2, .7, .2, 1) both; }
+
+  .toc { list-style: none; margin: 0; padding: 0; }
+  .toc li { animation: rise .7s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(.18s + var(--i) * .08s); }
+  .toc a {
+    display: grid; grid-template-columns: 3.2em auto 1fr auto; align-items: baseline; gap: 0 .6em;
+    padding: 18px 0; font-family: var(--serif); font-size: 21px; color: var(--ink);
+  }
+  .no { color: var(--link); font-size: 19px; }
+  /* 简介单独占第二行，这样点线紧跟在标题后面，不受简介长短影响 */
+  .desc { grid-column: 2 / -1; grid-row: 2; margin-top: 2px; font-family: var(--sans); font-size: 14px; color: var(--muted); }
+  .name { background: linear-gradient(var(--brand), var(--brand)) left bottom / 0 1px no-repeat; transition: background-size .3s ease; }
+  .dots { border-bottom: 2px dotted var(--line); transform: translateY(-.3em); transition: border-color .25s; }
+  .pg { font-family: var(--mono); font-size: 15px; color: var(--link); transition: color .2s, transform .25s ease; }
+  .toc a:hover .name, .toc a:focus-visible .name { background-size: 100% 1px; }
+  .toc a:hover .dots, .toc a:focus-visible .dots { border-color: var(--brand); }
+  .toc a:hover .pg, .toc a:focus-visible .pg { color: var(--brand); transform: translateX(4px); }
+  .toc a:active .pg { transform: translateX(2px); }
+  .toc a:focus-visible { outline: 2px solid var(--brand); outline-offset: 4px; border-radius: 2px; }
+
+  footer { margin-top: clamp(56px, 9vh, 96px); text-align: center; font-family: var(--serif); font-size: 13px; color: var(--muted); animation: rise .7s .4s cubic-bezier(.2, .7, .2, 1) both; }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+  /* 手机：域名换到标题下方，去掉点线；正文往下让出右上角按钮 */
+  @media (max-width: 560px) {
+    main { padding-top: 112px; }
+    .controls { top: 12px; right: 12px; }
+    .toc a { grid-template-columns: 2.4em 1fr; padding: 16px 0; font-size: 20px; }
+    .dots { display: none; }
+    .desc { grid-column: 2; grid-row: 2; }
+    .pg { grid-column: 2; grid-row: 3; margin-top: 4px; font-size: 13px; }
+    .eyebrow { letter-spacing: .35em; padding-left: .35em; }
+  }
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+<div id="waves" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg"></svg></div>
+
+<div class="controls">
+  <div class="seg" role="radiogroup" aria-label="配色" data-mode="system">
+    <span class="knob" aria-hidden="true"></span>
+    <button type="button" role="radio" data-mode="system" aria-checked="true" aria-label="跟随系统" title="跟随系统">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+    </button>
+    <button type="button" role="radio" data-mode="light" aria-checked="false" aria-label="浅色" title="浅色" tabindex="-1">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+    </button>
+    <button type="button" role="radio" data-mode="dark" aria-checked="false" aria-label="深色" title="深色" tabindex="-1">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    </button>
+  </div>
+  <button type="button" class="fx" aria-pressed="true" aria-label="背景动效" title="背景动效">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0M2 13c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0M2 18c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0"/><path class="slash" d="M4 3l16 18"/></svg>
+  </button>
+</div>
+
+<main>
+  <header>
+    <p class="eyebrow">th1056.me</p>
+    <h1>Tony Huang</h1>
+    <p class="sub">个人站点索引</p>
+  </header>
+
+  <h2>目录</h2>
+  <ol class="toc">
+      <li style="--i:0">
+        <a href="https://blog.th1056.me/">
+          <span class="no" aria-hidden="true">§1</span>
+          <span class="name">博客</span>
+          <span class="dots" aria-hidden="true"></span>
+          <span class="pg">blog.th1056.me</span>
+          <small class="desc">文章与笔记</small>
+        </a>
+      </li>
+      <li style="--i:1">
+        <a href="https://git.th1056.me/">
+          <span class="no" aria-hidden="true">§2</span>
+          <span class="name">代码仓库</span>
+          <span class="dots" aria-hidden="true"></span>
+          <span class="pg">git.th1056.me</span>
+          <small class="desc">自建 Forgejo</small>
+        </a>
+      </li>
+      <li style="--i:2">
+        <a href="https://songlist.th1056.me/">
+          <span class="no" aria-hidden="true">§3</span>
+          <span class="name">Songlist Studio</span>
+          <span class="dots" aria-hidden="true"></span>
+          <span class="pg">songlist.th1056.me</span>
+          <small class="desc">在浏览器里管理 Arcaea 自制曲目表</small>
+        </a>
+      </li>
+      <li style="--i:3">
+        <a href="https://dynamite.th1056.me/">
+          <span class="no" aria-hidden="true">§4</span>
+          <span class="name">Dynamite th1056</span>
+          <span class="dots" aria-hidden="true"></span>
+          <span class="pg">dynamite.th1056.me</span>
+          <small class="desc">一个 Dynamite 服务器</small>
+        </a>
+      </li>
+  </ol>
+
+  <footer>共 4 节 · 索引更新于 <time datetime="2026-12-03">2026 年 12 月</time></footer>
+</main>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+                  set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+  const darkMq = matchMedia('(prefers-color-scheme: dark)');
+  const reduceMq = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---------- 配色切换 ---------- */
+  const seg = document.querySelector('.seg');
+  const modes = [...seg.querySelectorAll('button')];
+  const metas = document.querySelectorAll('meta[name="theme-color"]');
+  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : darkMq.matches;
+  function setTheme(mode, save) {
+    if (mode === 'light' || mode === 'dark') root.dataset.theme = mode; else delete root.dataset.theme;
+    seg.dataset.mode = mode;
+    modes.forEach((b) => { const on = b.dataset.mode === mode; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
+    metas.forEach((m) => { m.content = isDark() ? '#1C1B19' : '#FAF9F5'; });
+    if (save) store.set('th-theme', mode);
+    waves.recolor();
+  }
+  modes.forEach((b, i) => {
+    b.addEventListener('click', () => setTheme(b.dataset.mode, true));
+    b.addEventListener('keydown', (e) => {   // 单选组的键盘习惯：方向键在三项之间移动
+      const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!d) return;
+      e.preventDefault();
+      const next = modes[(i + d + modes.length) % modes.length];
+      setTheme(next.dataset.mode, true); next.focus();
+    });
+  });
+  darkMq.addEventListener('change', () => { if (!root.dataset.theme) setTheme('system', false); });
+
+  /* ---------- 动态背景：与 SnowLuma WebUI 登录页同一算法，线距放宽 ----------
+     竖线每 14px 一条（原版 10px），每条线上每 32px 一个点；点的位置由二维 Perlin 噪声随时间推动，
+     鼠标经过时按移动速度把点推开，再像弹簧一样拉回。用 SVG 画，坐标取到 0.1px。 */
+  const waves = (() => {
+    const box = document.getElementById('waves');
+    const svg = box.querySelector('svg');
+    const NS = 'http://www.w3.org/2000/svg';
+    const GX = 14, GY = 32;            // 线距 14px（原版 10px，按用户要求放疏），每条线上每 32px 一个点
+    let W = 0, H = 0, cols = [], paths = [], raf = 0, running = false;
+    const m = { x: -10, y: 0, lx: 0, ly: 0, sx: 0, sy: 0, v: 0, vs: 0, a: 0, set: false };
+
+    // 经典 noisejs 的二维 Perlin 噪声：Ken Perlin 的置换表 + 12 个梯度方向，按随机种子打乱
+    const P = [151,160,137,91,90,15,131,13,201,95,96,53,194,233,7,225,140,36,103,30,69,142,8,99,37,240,21,10,23,190,6,148,
+      247,120,234,75,0,26,197,62,94,252,219,203,117,35,11,32,57,177,33,88,237,149,56,87,174,20,125,136,171,168,68,175,74,165,71,
+      134,139,48,27,166,77,146,158,231,83,111,229,122,60,211,133,230,220,105,92,41,55,46,245,40,244,102,143,54,65,25,63,161,1,216,
+      80,73,209,76,132,187,208,89,18,169,200,196,135,130,116,188,159,86,164,100,109,198,173,186,3,64,52,217,226,250,124,123,5,202,
+      38,147,118,126,255,82,85,212,207,206,59,227,47,16,58,17,182,189,28,42,223,183,170,213,119,248,152,2,44,154,163,70,221,153,101,
+      155,167,43,172,9,129,22,39,253,19,98,108,110,79,113,224,232,178,185,112,104,218,246,97,228,251,34,242,193,238,210,144,12,191,
+      179,162,241,81,51,145,235,249,14,239,107,49,192,214,31,181,199,106,157,184,84,204,176,115,121,50,45,127,4,150,254,138,236,205,
+      93,222,114,67,29,24,72,243,141,128,195,78,66,215,61,156,180];
+    const G3 = [[1,1],[-1,1],[1,-1],[-1,-1],[1,0],[-1,0],[1,0],[-1,0],[0,1],[0,-1],[0,1],[0,-1]];   // 三维梯度只用 x、y 分量
+    const perm = new Array(512), gradP = new Array(512);
+    (function seed(s) {
+      if (s > 0 && s < 1) s *= 65536;
+      s = Math.floor(s);
+      if (s < 256) s |= s << 8;
+      for (let i = 0; i < 256; i++) {
+        const v = i & 1 ? P[i] ^ (s & 255) : P[i] ^ ((s >> 8) & 255);
+        perm[i] = perm[i + 256] = v;
+        gradP[i] = gradP[i + 256] = G3[v % 12];
+      }
+    })(Math.random());
+    const fade = (t) => t * t * t * (t * (t * 6 - 15) + 10);
+    const lerp = (a, b, t) => (1 - t) * a + t * b;
+    const dot2 = (g, x, y) => g[0] * x + g[1] * y;
+    function perlin2(x, y) {
+      let X = Math.floor(x), Y = Math.floor(y);
+      x -= X; y -= Y; X &= 255; Y &= 255;
+      const n00 = dot2(gradP[X + perm[Y]], x, y), n01 = dot2(gradP[X + perm[Y + 1]], x, y - 1);
+      const n10 = dot2(gradP[X + 1 + perm[Y]], x - 1, y), n11 = dot2(gradP[X + 1 + perm[Y + 1]], x - 1, y - 1);
+      const u = fade(x);
+      return lerp(lerp(n00, n10, u), lerp(n01, n11, u), fade(y));
+    }
+
+    function build() {
+      W = box.clientWidth; H = box.clientHeight;
+      paths.forEach((p) => p.remove()); paths = []; cols = [];
+      const nx = Math.ceil((W + 200) / GX), ny = Math.ceil((H + 30) / GY);
+      const ox = (W - GX * nx) / 2, oy = (H - GY * ny) / 2;
+      for (let i = 0; i <= nx; i++) {
+        const col = [];
+        for (let j = 0; j <= ny; j++) col.push({ x: ox + GX * i, y: oy + GY * j, wave: { x: 0, y: 0 }, cursor: { x: 0, y: 0, vx: 0, vy: 0 } });
+        const path = document.createElementNS(NS, 'path');
+        svg.appendChild(path); paths.push(path); cols.push(col);
+      }
+    }
+
+    function move(t) {
+      const reach = Math.max(175, m.vs);
+      for (const col of cols) for (const p of col) {
+        const n = perlin2((p.x + t * 0.0125) * 0.002, (p.y + t * 0.005) * 0.0015) * 12;
+        p.wave.x = Math.cos(n) * 32; p.wave.y = Math.sin(n) * 16;
+        const d = Math.hypot(p.x - m.sx, p.y - m.sy);
+        if (d < reach) {
+          const f = (1 - d / reach) * Math.cos(d * 0.001);
+          p.cursor.vx += Math.cos(m.a) * f * reach * m.vs * 0.00065;
+          p.cursor.vy += Math.sin(m.a) * f * reach * m.vs * 0.00065;
+        }
+        const c = p.cursor;
+        c.vx += (0 - c.x) * 0.005; c.vy += (0 - c.y) * 0.005;   // 弹簧拉回
+        c.vx *= 0.925; c.vy *= 0.925;                            // 阻尼
+        c.x = Math.min(100, Math.max(-100, c.x + c.vx * 2));
+        c.y = Math.min(100, Math.max(-100, c.y + c.vy * 2));
+      }
+    }
+
+    const pos = (p, withCursor) => ({
+      x: Math.round((p.x + p.wave.x + (withCursor ? p.cursor.x : 0)) * 10) / 10,
+      y: Math.round((p.y + p.wave.y + (withCursor ? p.cursor.y : 0)) * 10) / 10,
+    });
+    function draw() {
+      cols.forEach((col, i) => {
+        const s = pos(col[0], false);
+        let d = `M ${s.x} ${s.y}`;
+        col.forEach((p, j) => { const q = pos(p, j !== col.length - 1); d += `L ${q.x} ${q.y}`; });
+        paths[i].setAttribute('d', d);
+      });
+    }
+
+    function frame(t) {
+      m.sx += (m.x - m.sx) * 0.1; m.sy += (m.y - m.sy) * 0.1;
+      const dx = m.x - m.lx, dy = m.y - m.ly, v = Math.hypot(dx, dy);
+      m.v = v; m.vs += (v - m.vs) * 0.1; m.vs = Math.min(100, m.vs);
+      m.lx = m.x; m.ly = m.y; m.a = Math.atan2(dy, dx);
+      move(t); draw();
+      raf = requestAnimationFrame(frame);
+    }
+    function sync() {
+      const on = root.dataset.bg !== 'off';
+      const anim = on && !reduceMq.matches;   // 系统要求减少动态效果时只画一帧静止的线
+      if (anim && !running) { running = true; raf = requestAnimationFrame(frame); }
+      if (!anim && running) { running = false; cancelAnimationFrame(raf); }
+      if (on && !anim) { move(0); draw(); }
+    }
+
+    const point = (x, y) => {
+      const r = box.getBoundingClientRect();
+      m.x = x - r.left; m.y = y - r.top;
+      if (!m.set) { m.sx = m.lx = m.x; m.sy = m.ly = m.y; m.set = true; }
+    };
+    addEventListener('mousemove', (e) => point(e.clientX, e.clientY));
+    addEventListener('touchmove', (e) => { const t = e.touches[0]; if (t) point(t.clientX, t.clientY); }, { passive: true });
+    addEventListener('resize', () => { build(); if (!running) sync(); });
+    reduceMq.addEventListener('change', sync);
+
+    build();
+    return { sync, recolor() {} };   // 颜色由 CSS 的 currentColor 跟随主题，不用在脚本里换
+  })();
+
+  const fx = document.querySelector('.fx');
+  function setFx(on, save) {
+    root.dataset.bg = on ? 'on' : 'off';
+    fx.setAttribute('aria-pressed', on);
+    fx.title = on ? '背景动效：开' : '背景动效：关';
+    if (save) store.set('th-fx', on ? 'on' : 'off');
+    waves.sync();
+  }
+  fx.addEventListener('click', () => setFx(root.dataset.bg === 'off', true));
+
+  setTheme(root.dataset.theme || 'system', false);
+  setFx(root.dataset.bg !== 'off', false);
+})();
+</script>
+</body>
+</html>
